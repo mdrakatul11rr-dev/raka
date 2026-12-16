@@ -209,7 +209,8 @@ router.post('/password/forgot', h(async (req, res) => {
   if (user) {
     const c = auth.issueCode();
     const token = `${user.id}.${c.code}.${randHex(8)}`;
-    db.run('UPDATE users SET reset_token_hash = ?, reset_expires = ? WHERE id = ?', [sha256(token), new Date(Date.now() + 30 * 60000).toISOString(), user.id]);
+    db.run('UPDATE users SET reset_token_hash = ?, reset_code_hash = ?, reset_expires = ? WHERE id = ?',
+      [sha256(token), sha256(`reset:${user.id}:${c.code}`), new Date(Date.now() + 30 * 60000).toISOString(), user.id]);
     const sent = await auth.sendEmail(email, 'Reset your TRADE RAKA password',
       `Your reset code is ${c.code}. Enter account id ${user.id} and the code in the password reset form. It expires in 30 minutes.`);
     if (sent.dev && DEV()) devCode = { userId: user.id, code: c.code };
