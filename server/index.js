@@ -114,6 +114,26 @@ app.get('/api/public/config', (req, res) => {
   });
 });
 
+app.get('/api/public/info', (req, res) => {
+  const providers = db.all('SELECT code, name, kind, status, fee_pct, instructions, is_active FROM payment_providers WHERE is_active = 1 ORDER BY sort').map((p) => ({
+    code: p.code, name: p.name, kind: p.kind, status: p.status, feePct: p.fee_pct, instructions: p.instructions, live: p.status === 'live',
+  }));
+  res.json({
+    settings: {
+      siteName: db.getSetting('site_name', 'TRADE RAKA'),
+      supportEmail: db.getSetting('support_email', 'support@traderaka.example'),
+      regulatoryNotice: db.getSetting('regulatory_notice', 'TRADE RAKA is not yet licensed to operate a real-money brokerage. Real-money services remain disabled.'),
+      realTradingEnabled: !!db.getSetting('real_trading_enabled', false),
+      binaryEnabled: !!db.getSetting('binary_options_enabled', false),
+      paymentsMode: db.getSetting('payments_mode', 'sandbox'),
+    },
+    accountTypes: db.all('SELECT code, name, description, min_deposit, max_leverage, commission_pct, spread_markup_pct, features_json FROM account_types WHERE is_active = 1 ORDER BY sort'),
+    vipPlans: db.all('SELECT tier, name, price_monthly, benefits_json FROM vip_plans WHERE is_active = 1 ORDER BY sort'),
+    fees: db.all('SELECT id, code, name, scope, method, pct, fixed, is_active FROM fees WHERE is_active = 1 ORDER BY scope, id'),
+    providers,
+  });
+});
+
 app.use('/api', (req, res) => res.status(404).json({ error: 'API route not found.' }));
 
 /* ----------------------------------- static SPA ----------------------------------- */
