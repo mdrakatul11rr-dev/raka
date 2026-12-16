@@ -459,7 +459,7 @@ function KycTab() {
 
   return (
     <div style={{ display: 'grid', gap: 12 }}>
-      <div className="card" style={{ padding: 12 }} className="row">
+      <div className="card row" style={{ padding: 12 }}>
         <Field label="Queue filter">
           <select value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="pending">Pending</option>
@@ -1068,7 +1068,7 @@ function SupportTab() {
           <div style={{ display: 'grid', gap: 8 }}>
             {(detail.messages || []).map((m) => (
               <div key={m.id} className="card" style={{ padding: 10, background: m.author_type === 'admin' ? 'rgba(16,185,129,0.08)' : 'transparent' }}>
-                <div className="row" style={{ justifyContent: 'space-between', fontSize: 12 }} className="dim">
+                <div className="row dim" style={{ justifyContent: 'space-between', fontSize: 12 }}>
                   <Badge tone={m.author_type === 'admin' ? 'ok' : 'info'}>{m.author_type}</Badge>
                   <span>{fmtDate(m.created_at)}</span>
                 </div>
