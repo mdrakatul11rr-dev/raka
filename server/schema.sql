@@ -216,6 +216,20 @@ CREATE TABLE IF NOT EXISTS fees (
   UNIQUE(code, scope, method)
 );
 
+CREATE TABLE IF NOT EXISTS fees_ledger (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER,
+  fee_code TEXT NOT NULL,
+  method TEXT,
+  base_amount REAL NOT NULL,
+  fee_amount REAL NOT NULL,
+  ref_type TEXT,
+  ref_id INTEGER,
+  ledger_tx_id INTEGER,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE INDEX IF NOT EXISTS idx_fees_ledger_code ON fees_ledger(fee_code, created_at);
+
 CREATE TABLE IF NOT EXISTS assets (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   symbol TEXT NOT NULL UNIQUE,
