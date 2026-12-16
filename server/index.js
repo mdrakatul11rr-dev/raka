@@ -149,7 +149,7 @@ function startScheduler() {
     try {
       await market.refreshAll();
       const quotes = market.cachedQuotes();
-      const quoteMap = new Map(quotes.map((q) => [q.symbol, q]));
+      const quoteMap = quotes instanceof Map ? quotes : new Map(Object.entries(quotes).map(([k, q]) => [k, q]));
       trading.onTick(quoteMap);
     } catch (e) {
       console.error('[scheduler]', e.message);
