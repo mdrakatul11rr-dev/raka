@@ -1,0 +1,29 @@
+{
+  "name": "trade-raka",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TRADE RAKA — international online trading platform (demo trading, sandbox payments, admin controls)",
+  "main": "server/index.js",
+  "scripts": {
+    "build": "vite build",
+    "start": "node server/index.js",
+    "dev": "vite",
+    "seed": "node server/seed.js",
+    "test": "node tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "lightweight-charts": "^4.2.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "vite": "^5.4.11"
+  }
+}
