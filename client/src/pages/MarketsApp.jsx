@@ -1,13 +1,26 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, fmtNum, fmtPct, timeAgo } from '../api';
-import { PageHead, Badge, Spinner, Empty, DataSourceBadge, useMarketStream, useToast } from '../components';
+import { PageHead, Badge, Spinner, Empty, useMarketStream, useToast } from '../components';
 
 const CATS = [['all', 'All'], ['forex', 'Forex'], ['crypto', 'Crypto'], ['commodities', 'Commodities'], ['stocks', 'Stocks'], ['indices', 'Indices']];
 
 function sessionLabel(s) {
   if (!s) return null;
   return s.open ? 'Open' : 'Closed';
+}
+
+// Provider info from /api/markets/assets: { active, providers: [{ code, configured, label, note }] }
+function SourceBadges({ provider }) {
+  const list = (provider && provider.providers || []).filter((p) => p.configured);
+  if (list.length === 0) return null;
+  return (
+    <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+      {list.map((p) => (
+        <Badge key={p.code} tone={p.code === 'yahoo' ? 'warn' : 'ok'}>{p.label}</Badge>
+      ))}
+    </div>
+  );
 }
 
 export default function MarketsApp() {
@@ -70,7 +83,7 @@ export default function MarketsApp() {
       <PageHead
         title="Markets"
         sub="Live quotes across forex, crypto, commodities, stocks and indices."
-        right={<DataSourceBadge provider={data && data.provider} />}
+        right={data ? <SourceBadges provider={data.provider} /> : null}
       />
 
       {err ? <div className="card" style={{ marginTop: 14 }}><Empty>{err}</Empty></div> : null}
