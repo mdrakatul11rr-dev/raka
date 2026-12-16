@@ -1,0 +1,7 @@
+.term-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
+.term-root.term-fs { position: fixed; inset: 0; z-index: 80; background: #050706; padding: 14px; overflow: auto; }
+.term-chart { width: 100%; height: auto; display: block; user-select: none; }
+.term-side-card { display: grid; gap: 14px; }
+.term-sym-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.term-tf { display: flex; gap: 4px; flex-wrap: wrap; }
+@media (max-width: 1000px) { .term-grid { grid-template-columns: 1fr; } }

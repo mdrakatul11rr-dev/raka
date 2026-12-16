@@ -31,7 +31,7 @@ export default function MarketsApp() {
   const [onlyWatch, setOnlyWatch] = useState(false);
   const [err, setErr] = useState('');
   const toast = useToast();
-  const { quotes, state } = useMarketStream((data && data.assets || []).map((a) => a.symbol), 2500);
+  const { quotes } = useMarketStream((data && data.assets || []).map((a) => a.symbol), 2500);
 
   const load = useCallback(async () => {
     try {
@@ -75,7 +75,7 @@ export default function MarketsApp() {
       .filter((a) => !qq || a.symbol.toLowerCase().includes(qq) || (a.name || '').toLowerCase().includes(qq));
   }, [data, quotes, cat, q, onlyWatch, watch]);
 
-  const status = state?.status || 'connecting';
+  const status = Object.keys(quotes || {}).length > 0 ? 'live' : 'connecting';
   const assetCount = data ? (data.assets || []).length : 0;
 
   return (
