@@ -63,4 +63,12 @@ function rateLimit(key, max, windowMs) {
   return b.count <= max;
 }
 
-module.exports = { round, round8, randHex, ref, sha256, isEmail, isPhone, clean, num, deviceLabel, clientIp, rateLimit };
+class ApiError extends Error {
+  constructor(status, message, extra) {
+    super(message);
+    this.status = status;
+    this.extra = extra || null;
+  }
+}
+
+module.exports = { round, round8, randHex, ref, sha256, isEmail, isPhone, clean, num, deviceLabel, clientIp, rateLimit, ApiError };
